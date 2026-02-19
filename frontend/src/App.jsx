@@ -5,13 +5,14 @@ import Signup from './pages/Signup.jsx';
 import Home from './pages/Home.jsx';
 import ProtectedRoute from './components/ProtectedRoute';
 import PublicRoute from './components/PublicRoute';
+import EntryRedirect from './components/EntryRedirect';
 
 export default function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Navigate to="/login" replace />} />
+          <Route path="/" element={<EntryRedirect />} />
           <Route
             path="/login"
             element={
@@ -36,7 +37,7 @@ export default function App() {
               </ProtectedRoute>
             }
           />
-          <Route path="*" element={<Navigate to="/login" replace />} />
+          <Route path="*" element={<EntryRedirect />} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>
