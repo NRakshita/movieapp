@@ -8,11 +8,16 @@ dotenv.config();
 
 const app = express();
 
+const allowedOrigins = (process.env.ALLOWED_ORIGINS || '')
+  .split(',')
+  .map((o) => o.trim())
+  .filter(Boolean);
+
 app.use(cors({
   origin: (origin, cb) => {
-    // Allow local dev servers (Vite may auto-pick 5174+ if 5173 is busy)
     if (!origin) return cb(null, true);
     if (origin.startsWith('http://localhost:')) return cb(null, true);
+    if (allowedOrigins.includes(origin)) return cb(null, true);
     return cb(new Error('CORS blocked'));
   },
 }));
